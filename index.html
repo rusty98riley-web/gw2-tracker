@@ -3,37 +3,40 @@
 <title>GW2 account tracker</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
-<meta name="theme-color" content="#8f1a1c"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#17344d"><meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238f1a1c'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23f0c04a'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='%23a8741a' stroke-width='3'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#191314);--ink:light-dark(#1f1718,#f3eaea);--mut:light-dark(#6a5c5d,#b7a5a6);--line:light-dark(#e6dcdc,#3a2c2e);--soft:light-dark(#f6efef,#251b1d);--red:#8f1a1c;--link:light-dark(#8f1a1c,#ff9a94);--up:light-dark(#1b6f43,#7fd6a4);--gold:light-dark(#8a5c00,#f0c04a);--sil:light-dark(#5f676d,#c3ccd2);--cop:light-dark(#9a4a1c,#e29a6b)}
+:root{color-scheme:light dark;--bg:light-dark(#eef6fb,#101d28);--card:light-dark(#fff,#1b2e3d);--ink:light-dark(#14293a,#eaf3f9);--mut:light-dark(#3d5669,#a9c0d0);--line:light-dark(#c9dce8,#2f475a);--soft:light-dark(#d8e8f2,#23394a);--night:light-dark(#17344d,#0b1620);--red:#8f1a1c;--link:light-dark(#1a567f,#8cc8ee);--dn:light-dark(#a32024,#ff9a94);--up:light-dark(#1b6f43,#7fd6a4);--gold:light-dark(#8a5c00,#f0c04a);--sil:light-dark(#5a666e,#c3ccd2);--cop:light-dark(#9a4a1c,#e29a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Alegreya Sans","Segoe UI",Roboto,sans-serif;font-variant-numeric:lining-nums tabular-nums;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border:0;background:none;padding:0 14px;border-radius:8px}
 a{color:var(--link)}:focus-visible{outline:3px solid var(--link);outline-offset:2px}
-h2{font-size:22px;line-height:1.2;margin:28px 0 8px;font-weight:800}
+h1,h2{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.15;text-wrap:balance}h2{font-size:24px;margin:28px 0 8px}
 p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
 main{max-width:760px;margin:auto;padding:0 16px}section[hidden],[hidden]{display:none!important}
-input,select{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:0 12px;width:100%}
+input,select{min-height:44px;font-size:16px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 12px;width:100%}
 .pri{background:var(--red);color:#fff;font-weight:700}.sec{background:var(--soft);font-weight:700}
-.g{color:var(--gold)}.s{color:var(--sil)}.c{color:var(--cop)}.up{color:var(--up)}.dn{color:var(--link)}
+.g{color:var(--gold)}.s{color:var(--sil)}.c{color:var(--cop)}.up{color:var(--up)}.dn{color:var(--dn)}
 .coin{white-space:nowrap;font-weight:700}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:var(--red);color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 0 0}
+header{position:relative;background:#17344d;color:#fff;padding:calc(6px + env(safe-area-inset-top,0px)) 0 6px;overflow:hidden}header.home{height:calc(340px + env(safe-area-inset-top,0px))}
+#scene{position:absolute;left:0;bottom:-1px;width:100%;height:341px;display:block}header>div{position:relative}
+#hero h1{font-size:clamp(32px,9.500vw,42px);line-height:1;margin:2px 0 6px}#hero p{margin:0;font-size:18px;font-weight:500;color:#fff}#hero small{font-size:15px;color:#dcebf5}
 header>div{max-width:760px;margin:auto;padding:0 16px}
 .top{display:flex;align-items:center;gap:4px}.top b{flex:1;font-size:18px;overflow-wrap:anywhere}
 .top button{padding:0 10px;color:#fff}.top svg{width:22px;height:22px;display:block}
-#when{font-size:14px;color:#ffd9d6}
-.big{font-size:clamp(40px,12vw,56px);line-height:1.05;font-weight:800;margin:10px 0 2px}
-header .g{color:#ffd66b}header .s{color:#e3e7ea}header .c{color:#ffbd93}
-.trio{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:16px;color:#ffe6e4}
-#chart{display:block;width:100%;height:120px;margin-top:8px}
+#when{font-size:14px;color:#cfe3f0}
+.big{font-size:44px;line-height:1.05;font-weight:800;margin:2px 0}
+.nt .g{color:#ffd66b}.nt .s{color:#e3e7ea}.nt .c{color:#ffbd93}
+.trio{font-size:15px;color:#cfe3f0}
+#chart{display:block;width:calc(100% + 32px);height:120px;margin:4px -16px 0}
 #demo{background:#ffd66b;color:#2a1a00;padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center;font-size:15px;line-height:1.25}
 #demo button{background:#2a1a00;color:#fff;font-weight:700;flex:none}
 #err{background:var(--soft);padding:10px 16px;font-size:15px}
-nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
 nav div{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
 nav button{min-height:62px;padding:4px 0;font-size:13px;color:var(--mut);display:grid;justify-items:center;align-content:center;gap:2px;border-radius:0}
 nav svg{width:24px;height:24px}nav [aria-current=page]{color:var(--link);font-weight:700}
@@ -43,8 +46,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-l
 .ic{width:40px;height:40px;flex:none;border:2px solid var(--line);border-radius:6px;background:var(--soft);display:grid;place-items:center;overflow:hidden;font-weight:800;color:var(--mut)}
 .ic img{width:100%;height:100%;display:block}
 .Fine{border-color:#4f93d6}.Masterwork{border-color:#2f9a2b}.Rare{border-color:#d9a900}.Exotic{border-color:#ee8a10}.Ascended{border-color:#e6427f}.Legendary{border-color:#7a3fd0}
-.bar{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:light-dark(#8f1a1c,#e0605a)}.bar.ok i{background:var(--up)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips button{background:var(--soft);font-size:15px}.chips [aria-pressed=true]{background:var(--red);color:#fff;font-weight:700}
+.bar{display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:light-dark(#1f5f8b,#6db6e2)}.bar.ok i{background:var(--up)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.chips button{background:var(--soft);font-size:15px}.chips [aria-pressed=true]{background:light-dark(#17344d,#2f6d97);color:#fff;font-weight:700}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .wal{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:4px 16px}
 .wal div{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}.wal .ic{width:32px;height:32px}.wal small{display:block;color:var(--mut);font-size:13px;line-height:1.2}.wal b{display:block;line-height:1.2}
@@ -54,21 +57,31 @@ dialog::backdrop{background:#0009}dialog>div{padding:16px 16px calc(24px + env(s
 .dh{display:flex;gap:12px;align-items:center}.dh h2{flex:1;margin:0}
 .kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .kv span:last-child{text-align:right}form{margin:0}.add{display:flex;gap:8px;margin:8px 0}.add button{flex:none}
-.tick{width:26px;height:26px;border:2px solid var(--mut);border-radius:6px;flex:none;display:grid;place-items:center;font-weight:800;color:#fff}.tick.on{background:var(--up);border-color:var(--up);color:var(--bg)}
-.wpc{background:light-dark(#dcebf5,#16303f);border-radius:12px;padding:12px 14px;margin-top:20px;border:0}.wpc small{color:inherit;opacity:.85}.done{opacity:.6}
+.tick{width:26px;height:26px;border:2px solid var(--mut);border-radius:6px;flex:none;display:grid;place-items:center;font-weight:800;color:#fff}.tick.on{background:var(--up);border-color:var(--up);color:light-dark(#fff,#101d28)}
+.done{opacity:.6}
+.part{margin-top:14px}.part b{display:flex;justify-content:space-between;gap:12px;font-size:19px;line-height:1.2}.part b span:first-child{font-family:Alegreya,Georgia,serif}.part .bar{height:12px;border-radius:6px;margin:6px 0 4px}.part small{display:block;font-size:15px;color:var(--mut)}
+.pl{margin:26px calc(50% - 50vw) 0;padding:22px calc(50vw - 50%) 24px;background:var(--night);color:#fff}.pl h2{margin:0 0 2px}.pl .mut{color:#c4dbea}.pl ol{list-style:none;margin:16px 0 0;padding:0}
+.pl li{position:relative;display:grid;grid-template-columns:58px minmax(0,1fr);gap:0 38px;padding-bottom:6px}.pl li::before{content:"";position:absolute;left:70px;top:11px;width:8px;height:8px;border:3px solid #ffd66b;border-radius:50%;z-index:1;background:var(--night)}.pl li:first-child::before{background:#ffd66b}.pl li:not(:last-child)::after{content:"";position:absolute;left:76px;top:27px;bottom:-9px;width:2px;background:#4a6c86}
+.pl time{font-weight:700;text-align:right;color:#ffd66b;padding-top:4px}.pl li button{padding:3px 0 10px;text-align:left;color:#fff;border-radius:4px;line-height:1.25}.pl li b{display:block;font-size:19px}.pl li small{font-size:15px;color:#c4dbea}.pl :focus-visible{outline-color:#ffd66b}.pl>button{width:100%;min-height:48px;margin-top:8px;font-size:18px;font-weight:800}
+.pl .g{color:#ffd66b}.pl .s{color:#e3e7ea}.pl .c{color:#ffbd93}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{display:block;width:100%;background:var(--card);border-radius:14px;padding:14px 16px;text-align:left;line-height:1.3;min-height:0}button.tile{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}.tile>.bar{margin:6px 0 4px}#chart.new{height:44px}.tile.w{grid-column:span 2}.tile>small{display:block;font-size:15px;color:var(--mut)}.tile>i{display:block;font-style:normal;font-weight:700;color:var(--mut);font-size:15px}.tile>b{display:block;font-size:30px;line-height:1.15;font-weight:800}.tile>b.t{font-size:19px;margin-top:3px}.tile .kv{border:0;border-top:1px solid var(--line);align-items:center}
+.nt{background:#17344d;color:#fff;overflow:hidden;padding-bottom:0;margin-bottom:10px;border-radius:14px}.nt>i{color:#cfe3f0}.nt>i{display:flex!important;justify-content:space-between;gap:10px}
+.kv .bar{width:84px;margin:0;flex:none}
+@keyframes fall{from{transform:translateY(-26px)}to{transform:translateY(26px)}}@keyframes glow{50%{opacity:.55}}.fall{animation:fall 7s linear infinite alternate}.fall.b{animation-duration:11s}.glow{animation:glow 3s ease-in-out infinite}
 .tree{border-left:2px solid var(--line);margin-left:12px;padding-left:12px}details>summary{list-style:none;cursor:pointer}details>summary::-webkit-details-marker{display:none}.hit{background:light-dark(#fff1c9,#40330f);border-radius:12px;padding:10px 14px;margin-top:12px}textarea{font:14px monospace;width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:8px}
 .sug{max-height:260px;overflow:auto}
 </style></head><body>
 <div id="demo" hidden><span>You're looking at a made-up sample account.</span><button id="goconnect">Connect mine</button></div>
-<header><div>
+<header id="hd"><svg id="scene" aria-hidden="true"></svg><div>
 <div class="top"><b id="who">GW2 tracker</b><span id="when" role="status"></span>
 <button id="refresh" aria-label="Refresh now"><svg class="i" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4v7h-7"/></svg></button>
 <button id="gear" aria-label="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.800 2.800M16.200 16.200 19 19M19 5l-2.800 2.800M7.800 16.200 5 19"/></svg></button></div>
-<div id="hero"><div class="big" id="coins">&nbsp;</div><div class="trio" id="trio"></div><svg id="chart" role="img" aria-label="Net worth over time"></svg></div>
-</div></header>
+<div id="hero"><small>Your current quest</small><h1 id="qt">Loading your account</h1><p id="qs"></p></div></div></header>
 <div id="err" hidden></div>
 <main>
-<section id="home"><div id="wpcard"></div><div id="cards"></div><h2>Goals</h2><div id="goals"></div>
+<section id="home"><div id="quest"></div><div id="plan" class="pl"></div><div id="wins"></div>
+<h2>At a glance</h2><div class="tile nt"><i><span>Net worth</span><span id="ntm"></span></i><div class="big" id="coins">&nbsp;</div><div class="trio" id="trio"></div><svg id="chart" role="img" aria-label="Net worth over time"></svg></div><div class="tiles" id="tiles"></div>
+<h2>Tools</h2><div id="cards"></div><h2>Goals</h2><div id="goals"></div>
 <div class="two"><button class="sec" id="addgoal">Add item goal</button><button class="sec" id="addtodo">Add to-do</button></div>
 <h2>What changed</h2><div id="log"></div>
 <h2>Wallet</h2><div class="wal" id="wallet"></div></section>
@@ -160,7 +173,7 @@ async function load(){
     const need=[...new Set([...own,...orders,...gi,...WPI,...Object.keys(targets).map(Number),...Object.values(upg).flatMap(u=>[...u]),...legIds()])];
     await Promise.all([needItems(need),needPrices(need),needAch([COL,2765,...FEST.map(f=>f[1])]).catch(()=>{}),bulk('commerce/listings',WPB).then(r=>r.forEach(x=>book[x.id]=x.sells.map(s=>[s.unit_price,s.quantity]))).catch(()=>{})]);
     D.gem=await api('commerce/exchange/gems?quantity=400').catch(()=>null);
-    if(ok.wallet&&ok.bank&&ok.mats&&ok.shared&&ok.chars&&ok.delivery){track();settle()}
+    if(ok.wallet&&ok.bank&&ok.mats&&ok.shared&&ok.chars&&ok.delivery){track();settle();notePrices()}
     last=Date.now();$('err').hidden=!fails.length;
     if(fails.length)$('err').textContent="Couldn't read: "+fails.join(', ')+". If this keeps happening, your API key is missing a permission. Tap the gear to check.";
     draw();
@@ -189,7 +202,7 @@ function when(){$('when').textContent=busy?'Updating…':last?ago(last):''}
 function draw(){
   $('demo').hidden=!demo;$('who').textContent=D.account?.name||'GW2 tracker';when();
   document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
-  NAV.forEach(n=>$(n[0]).hidden=n[0]!==tab);$('wp').hidden=tab!=='wp';$('shop').hidden=tab!=='shop';$('leg').hidden=tab!=='leg';$('clean').hidden=tab!=='clean';$('hero').hidden=tab!=='home';
+  NAV.forEach(n=>$(n[0]).hidden=n[0]!==tab);$('wp').hidden=tab!=='wp';$('shop').hidden=tab!=='shop';$('leg').hidden=tab!=='leg';$('clean').hidden=tab!=='clean';$('scene').style.display=tab==='home'?'':'none';$('hero').hidden=tab!=='home';$('hd').className=tab==='home'?'home':'';
   if(!D.account&&!D.wallet)return;
   ({home:vHome,items:vItems,gold:vGold,ach:vAch,today:vToday,wp:vWp,shop:vShop,leg:vLeg,clean:vClean})[tab]()}
 /* Winter's Presence */
@@ -209,7 +222,6 @@ function wpBuy(){const n=wpAll(),L=Object.entries(n).map(([i,c])=>{i=+i;const ha
   const dr={left,own:Math.min(own,left),m,cost:m?walk(mix,m):0};return{L,dr,sum:L.reduce((t,x)=>t+(x.cost||0),0)+(dr.cost||0)+(wpHas(0)?0:3e4)}}
 const wpCount=()=>{const m=amap[COL];return m?.done?10:(m?.bits||[]).length};
 const fleft=()=>{const h=(END-Date.now())/36e5;return h<=0?null:h>=48?`${h/24|0} days`:`${Math.ceil(h)} hours`};
-function wpCard(){if(amap[COL]?.done)return '';const n=wpCount(),t=fleft(),f=FEST.filter(x=>!wpHas(x[0])).length;return `<button class="row wpc" data-tab="wp">${icon(A[COL]||{name:'W'})}<span><b>Winter's Presence</b><small>${n} of 10 pieces. ${f?t?`${f} festival ${f===1?'piece':'pieces'} left, ${t} to go`:'Festival pieces return next Wintersday':'All festival pieces done'}</small>${bar(n,10)}</span></button>`}
 function vWp(){
   const n=wpCount(),t=fleft(),b=wpBuy(),box=d=>`<span class="tick ${d?'on':''}">${d?'✓':''}</span>`,days=Math.max(1,Math.ceil((END-Date.now())/864e5));
   const end=new Date(END).toLocaleString('en-US',{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'});
@@ -225,10 +237,90 @@ function vWp(){
   ${b.L.some(x=>x.m)?'<button class="sec more" data-tab="shop">See which vendors sell these</button>':''}<h2>10,000 drinks</h2>${none('For the Masterful Toast. This one counts all year, so do it last.')}
   <div class="row">${box(wpHas(9))}<span>${b.dr.left?`${nf(1e4-b.dr.left)} of 10,000<small>You're holding ${nf(b.dr.own)} drinks.${b.dr.m?` ${nf(b.dr.m)} more would cost about ${coin(b.dr.cost||0,1)}.`:' That covers it. Drink up.'}</small>${bar(1e4-b.dr.left,1e4)}`:'Done'}</span></div>
   ${b.dr.left?none('Buy spirits, cider or eggnog, whichever is cheapest, and use Consume All on a full stack. Tonics count too, but only one at a time.')+DRINK.map(i=>itemRow(i,`${nf(total[i])} owned`,P[i]?.[1]?coin(P[i][1])+' each':'')).join(''):''}`}
+/* ---- Home ---- */
+/* gold over time, from the saved history [time, wallet, items] */
+function since(){const H=get(ns('hist'),[]),n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()).getTime(),m0=new Date(n.getFullYear(),n.getMonth(),1).getTime();if(!H.length)return{today:0,month:''};
+  const base=t=>H.filter(p=>p[0]<t).at(-1)||H[0],d=purse()-base(d0)[1],b=base(m0),m=purse()+stock()-b[1]-b[2],lab=b[0]<m0?'this month':'since '+new Date(b[0]).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  return{today:d,month:H.length>1?`${m>0?'+':''}${coin(m,1)} ${lab}`:''}}
+/* price history, one price a day for the things you care about */
+function notePrices(){if(demo)return;const ph=get('ph',{}),day=new Date().toLocaleDateString('en-CA'),ids=[...new Set([19976,ECTO,...Object.keys(targets).map(Number),...Object.keys(needs()).map(Number)])].filter(i=>tradeable(i)&&P[i][1]).slice(0,60);
+  ids.forEach(i=>{const o=ph[i]??={};o[day]=P[i][1];Object.keys(o).sort().slice(0,-15).forEach(k=>delete o[k])});put('ph',ph)}
+function movers(){const ph=get('ph',{}),day=new Date().toLocaleDateString('en-CA'),out=[];for(const i in ph){const k=Object.keys(ph[i]).filter(d=>d<day).sort().slice(-7)[0];if(!k||!P[i]?.[1])continue;const c=(P[i][1]/ph[i][k]-1)*100;if(Math.abs(c)>=1)out.push([+i,c,k])}return out.sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3)}
+/* quests: whatever goal you're chasing */
+const frac=k=>k.done?1:Math.min(1,(k.got+(k.kids.length?k.left*k.kids.reduce((t,c)=>t+frac(c),0)/k.kids.length:0))/k.want);
+function wpParts(){const pool={...total},use=(i,c)=>{const t=Math.min(c,pool[i]||0);pool[i]=(pool[i]||0)-t;return t},out=[],t=fleft();
+  if(!wpHas(0))out.push({n:"Blueprint",p:0,d:'Buy it from the Charity Corps Seraph to start'});
+  FEST.forEach(x=>{if(wpHas(x[0]))return;const p=prog(x[1]),c=Math.min(p.cur,x[2]);out.push({n:x[3],p:p.done?1:c/x[2],d:p.done?'Done. Claim it from your achievements':`${c} of ${x[2]} ${x[5]}${t?`, ${t} left`:', back next Wintersday'}`})});
+  FORGE.forEach(f=>{if(wpHas(f[0]))return;let sum=0;const miss=[];f[2].forEach(([i,c])=>{const h=use(i,c);let p=h/c;if(h<c&&crafting()&&MAKE[i]){const m=c-h,q=MAKE[i].map(([a,k])=>{const g=use(a,k*m);if(g<k*m)miss.push([a,k*m-g]);return g/(k*m)});p+=(m/c)*q.reduce((a,b)=>a+b,0)/q.length}else if(h<c)miss.push([i,c-h]);sum+=p/f[2].length});
+    miss.sort((a,b)=>(P[b[0]]?.[1]||1e6)*b[1]-(P[a[0]]?.[1]||1e6)*a[1]);out.push({n:f[1],p:miss.length?Math.min(.99,sum):1,d:miss.length?`Need ${miss.slice(0,2).map(([i,c])=>`${nf(c)} ${i===ECTO?'ectos':esc(nm(i))}`).join(' and ')}${miss.length>2?`, plus ${miss.length-2} more`:''}`:'<b class="up">Ready to forge</b>',ready:!miss.length})});
+  if(!wpHas(9)){const p=prog(2765);out.push({n:'10,000 drinks',p:p.done?1:p.cur/1e4,d:`${nf(p.cur)} so far. Counts all year`})}
+  return out}
+function quests(){const Q=[],w=amap[COL];
+  if(w&&!w.done&&wpCount()){const n=wpCount();Q.push({k:'wp',s:'winter',t:"Winter's Presence",sub:`${n} of 10 pieces.${n>=6?' Snow is close.':''}`,a:n,b:10,parts:wpParts(),go:'data-tab="wp"'})}
+  plans().list.forEach(x=>{const p=pct(x.leaf),c=costOf(x.leaf);Q.push({k:'leg:'+x.g.name,s:'forge',t:x.g.name,sub:`${p}% of the materials`,a:p,b:100,parts:x.t.kids.map(k=>({n:k.n,p:frac(k),d:k.done?'Ready':k.kids.length?`Made from ${k.kids.length} things`:`${nf(k.got)} of ${nf(k.want)}`})),note:c?`About ${coin(c,1)} of materials left to buy`:'',go:`data-leg="${esc(x.g.name)}"`})});
+  goals.forEach(g=>{if(g.k==='item'){const h=total[g.id]||0,m=Math.max(0,g.n-h);if(m)Q.push({k:'item:'+g.id,s:'treasure',t:I[g.id]?.name||g.name,sub:`${nf(h)} of ${nf(g.n)}`,a:h,b:g.n,parts:[],note:tradeable(g.id)&&P[g.id][1]?`${coin(m*P[g.id][1],1)} would buy the rest`:'',go:`data-item="${+g.id}"`})}
+    if(g.k==='ach'){const p=prog(g.id);if(!p.done)Q.push({k:'ach:'+g.id,s:'peaks',t:A[g.id]?.name||g.name,sub:`${nf(p.cur)} of ${nf(p.max)}`,a:p.cur,b:p.max,parts:[],go:`data-ach="${+g.id}"`})}});
+  if(w?!w.done&&!wpCount():last)Q.push({k:'wp',s:'winter',t:"Winter's Presence",sub:'Not started yet',a:0,b:10,parts:[],idle:1,go:'data-tab="wp"'});
+  return Q}
+function home(){const Q=quests(),f=get(ns('focus')),q=Q.find(x=>x.k===f)||Q.find(x=>!x.idle);
+  $('qt').textContent=q?q.t:'Pick your next quest';$('qs').textContent=q?q.sub:'Choose something to work toward';ui.scene=q?q.s:'treasure';drawScene();
+  $('quest').innerHTML=q?(q.parts.length?q.parts.filter(p=>p.p<1||p.ready||/Claim/.test(p.d)).slice(0,3).map(p=>`<div class="part"><b><span>${esc(p.n)}</span><span>${Math.floor(p.p*100)}%</span></b>${bar(p.p,1)}<small>${p.d}</small></div>`).join(''):`<div class="part"><b><span>Progress</span><span>${Math.floor(q.a/q.b*100)}%</span></b>${bar(q.a,q.b)}</div>`)+(q.note?`<p class="mut">${q.note}</p>`:'')+`<div class="two" style="margin-top:16px"><button class="pri" ${q.go}>See what's left</button><button class="sec" data-act="quests">Switch quest</button></div>`
+    :'<div class="two" style="margin-top:16px"><button class="pri" data-act="toleg">Pick a legendary</button><button class="sec" id="addgoal2" data-act="gadd">Add an item goal</button></div>';
+  planView();winsView();tilesView()}
+function shQuests(){const Q=quests();open(head('Switch quest')+(Q.map(q=>`<button class="row" data-quest="${esc(q.k)}"><span hidden></span><span><b>${esc(q.t)}</b><small>${esc(q.sub)}</small>${bar(q.a,q.b)}</span></button>`).join('')||none('No goals yet.'))+none('Track a legendary, pin an achievement or set an item goal and it shows up here.')+'<button class="sec more" data-act="toleg">Pick a legendary</button>')}
+/* what to do next: things with a clock first, then what pays off soonest */
+const undone=o=>(o?.objectives||[]).filter(x=>!x.claimed&&x.progress_current<x.progress_complete);
+function planItems(){const L=[],now=Date.now(),vault=[...undone(D.wvd).map(x=>[x,'daily']),...undone(D.wvw).map(x=>[x,'weekly'])],wb=vault.find(([x])=>/world boss/i.test(x.title));
+  const seen=new Set(),up=e=>e.a>now-3e5&&!evDone(e)&&!seen.has(e.id)&&seen.add(e.id);
+  let ev=events(3).filter(e=>stars.includes(e.id)).filter(up).slice(0,2);if(ev.length<2)ev=[...ev,...events(2).filter(e=>e.boss).filter(up).slice(0,2-ev.length)];
+  ev.sort((a,b)=>a.a-b.a).forEach(e=>L.push({t:e.a<=now?'Now':new Date(e.a).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/ [AP]M/,''),n:e.name,d:(e.a<=now?'Just started':`Starts in ${inT(e.a)}`)+(e.boss&&wb?`. Counts for your ${wb[1]} vault`:e.boss?'':`, ${e.map}`),go:'data-act="today"',wp:e.wp}));
+  const push=(n,d,go)=>L.push({t:'Any',n,d,go});
+  const cl=[D.wvd,D.wvw,D.wvs].flatMap(o=>o?.objectives||[]).filter(x=>!x.claimed&&x.progress_current>=x.progress_complete);if(cl.length)push(`Claim ${cl.length===1?'a vault reward':cl.length+' vault rewards'}`,`${nf(cl.reduce((t,x)=>t+x.acclaim,0))} Astral Acclaim waiting`,'data-tab="today"');
+  const q=quests().find(x=>x.k==='wp'),rd=q?.parts.find(p=>p.ready);if(rd)push(`Forge the ${rd.n}`,'You have everything for it','data-tab="wp"');
+  const un=(D.sells||[]).filter(o=>P[o.item_id]?.[1]&&P[o.item_id][1]<o.price);if(un.length)push(un.length===1?`Relist ${nf(un[0].quantity)} ${nm(un[0].item_id)}`:`Relist ${un.length} items`,'Someone is selling for less than you','data-gt="orders"');
+  const v=undone(D.wvd).sort((a,b)=>b.progress_current/b.progress_complete-a.progress_current/a.progress_complete);if(v.length){const o=D.wvd,lf=o.meta_progress_complete-o.meta_progress_current;push(clean(v[0].title),`${nf(v[0].progress_current)} of ${nf(v[0].progress_complete)}${!o.meta_reward_claimed&&lf===1?`. Finishes your ${nf(o.meta_reward_astral)} Astral Acclaim bonus`:', daily vault'}`,'data-tab="today"')}
+  if(fleft()&&wpHas(0)){const x=FEST.find(x=>!wpHas(x[0])&&!prog(x[1]).done);if(x)push(x[4],`${Math.min(prog(x[1]).cur,x[2])} of ${x[2]}. The festival ends in ${fleft()}`,'data-tab="wp"')}
+  if(v[1])push(clean(v[1].title),`${nf(v[1].progress_current)} of ${nf(v[1].progress_complete)}, daily vault`,'data-tab="today"');
+  goals.filter(g=>g.k==='todo'&&!g.done).slice(0,2).forEach(g=>push(g.t,'From your to-do list','data-act="togoals"'));
+  return L.slice(0,5)}
+function planView(){if(tab!=='home')return;const L=planItems(),h=new Date().getHours(),dv=(D.wvd?.objectives||[]).filter(x=>x.claimed||x.progress_current>=x.progress_complete).length,db=(D.boss||[]).length,done=[db?`${db} ${db===1?'boss':'bosses'}`:'',dv?`${dv} ${dv===1?'daily':'dailies'}`:''].filter(Boolean).join(' and '),wp=L.find(x=>x.wp);
+  $('plan').innerHTML=`<h2>${h>=4&&h<12?"This morning's plan":h>=12&&h<17?"This afternoon's plan":"Tonight's plan"}</h2><p class="mut">${done?`You've done ${done} today`:'Here is what is worth doing next'}</p>`+(L.length?`<ol>${L.map(x=>`<li><time>${x.t}</time><button ${x.go}><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button></li>`).join('')}</ol>`:'<p>You\'re all caught up. Go have fun.</p>')+(wp?`<button class="pri" data-wp="${esc(wp.wp)}">Copy waypoint to ${esc(wp.n)}</button>`:'')}
+/* quick wins: things already in your account that are worth something */
+const salvGo=()=>{const w=Math.max(0,RATE*ectoVal()-KIT);return Object.keys(total).filter(id=>gearOK(id)&&w>val(id)).reduce((t,id)=>t+total[id],0)};
+function winsView(){const W=[],m=Object.keys(marks).map(split),sv=salvGo(),c=cleanup(),nd=needs()[ECTO]||0,d=D.delivery||{};
+  Object.keys(targets).filter(hit).forEach(i=>W.push([`Price hit: ${nm(i)}`,`${targets[i].d==='b'?'At or under':'At or over'} your ${plainCoin(targets[i].p)} target`,coin(targets[i].d==='b'?P[i][1]:P[i][0]),`data-item="${+i}"`]));
+  if(d.coins||d.items?.length)W.push(['Pick up from the trading post',d.items?.length?`${d.items.length} item ${d.items.length===1?'stack':'stacks'} waiting`:'Sold while you were away',d.coins?coin(d.coins,1):'','data-gt="orders"']);
+  if(sv)W.push([`Salvage ${nf(sv)} ${sv===1?'rare':'rares'}`,nd?`You still need ${nf(nd)} ectos`:'Worth more as ectos',`${nf(Math.max(1,Math.round(sv*RATE)))} ${sv===1?'ecto':'ectos'}`,'data-gt="salv"']);
+  if(m.length)W.push(['Sell your marked items',`${nf(m.length)} ${m.length===1?'item':'items'} on your list`,coin(m.reduce((t,x)=>t+x.worth,0),1),'data-gt="list"']);
+  else{const t=Object.keys(free).reduce((s,i)=>s+spare(i)*sellNow(i),0);if(t>1e4)W.push(['Sell what you can spare','Nothing your goals need',coin(t,1),'data-gt="sell"'])}
+  if(c.free)W.push(['Tidy your bags',[c.dep.length?'Deposit materials':'',c.st.length?'combine stacks':'',c.junk.length?'sell junk':''].filter(Boolean).join(', ').replace(/^./,x=>x.toUpperCase()),`${nf(c.free)} ${c.free===1?'slot':'slots'}`,'data-tab="clean"']);
+  $('wins').innerHTML=W.length?'<h2>Quick wins</h2>'+W.slice(0,5).map(([n,d,v,a])=>`<button class="row" ${a}><span hidden></span><span><b>${esc(n)}</b><small>${esc(d)}</small></span><span><b>${v}</b></span></button>`).join(''):''}
+function tilesView(){const T=[],e=since(),v=D.wvd,w=D.wvw,tile=(t,b,d,a,c='')=>`<button class="tile ${c}" ${a}><i>${t}</i>${b}<small>${d}</small></button>`,big=x=>`<b>${x}</b>`;
+  T.push(tile('Gold today',big(`<span class="${e.today>0?'up':e.today<0?'dn':''}">${e.today>0?'+':''}${coin(e.today,1)}</span>`),'Change in your wallet since midnight','data-act="golog"'));
+  if(v?.meta_progress_complete)T.push(tile('Daily vault',big(`${v.meta_progress_current} of ${v.meta_progress_complete}`)+bar(v.meta_progress_current,v.meta_progress_complete),w?.meta_progress_complete?`Weekly: ${w.meta_progress_current} of ${w.meta_progress_complete}`:'','data-tab="today"'));
+  const near=(D.ach||[]).filter(a=>!a.done&&A[a.id]&&!A[a.id].flags.some(f=>/^(Daily|Weekly|Monthly|IgnoreNearlyComplete)$/.test(f))&&a.id!==COL).map(a=>({a:A[a.id],p:prog(a.id),x:ap(a.id)})).filter(o=>o.p.cur>0&&o.x[1]>o.x[0]).sort((a,b)=>b.p.cur/b.p.max-a.p.cur/a.p.max)[0];
+  if(near)T.push(tile('Almost done',`<b class="t">${esc(near.a.name)}</b>`,`${nf(near.p.cur)} of ${nf(near.p.max)}, ${near.x[1]-near.x[0]} points left`,`data-ach="${+near.a.id}"`));
+  if(D.gem)T.push(`<div class="tile"><i>400 gems cost</i><b>${coin(D.gem.quantity,1)}</b><small>In gold, right now</small></div>`);
+  const M=movers();T.push(`<div class="tile w"><i>Price changes</i>${M.length?M.map(([i,c,k])=>`<div class="kv"><span>${esc(nm(i))}</span><b class="${c>0?'up':'dn'}">${c>0?'Up':'Down'} ${Math.abs(c).toFixed(Math.abs(c)<10?1:0)}%</b></div>`).join('')+`<small>Compared with ${new Date(M[0][2]+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</small>`:'<small>'+(Object.values(get('ph',{})).some(o=>Object.keys(o).length>1)?'Nothing you follow has moved much.':'Fills in as you use the tracker, starting tomorrow.')+'</small>'}</div>`);
+  const R=cleanup().room.filter(x=>x[0]!=='Bank');if(R.length)T.push(`<button class="tile w" data-tab="clean"><i>Characters</i>${R.slice(0,ui.allch?99:5).map(([n,f,a])=>{const c=D.chars.find(c=>c.name===n);return `<div class="kv"><span style="flex:1"><b>${esc(n)}</b><br><small class="mut">${esc(c?.level<80?`Level ${c.level} ${c.profession}`:c?.profession||'')}</small></span>${bar(f,Math.max(1,a)).replace('bar ok','bar')}<span class="${f<10?'dn':''}">${nf(f)} free</span></div>`}).join('')}${R.length>5?`<small>and ${R.length-5} more</small>`:''}</button>`);
+  $('tiles').innerHTML=T.join('')}
+/* scenes: drawn 1:1 around x=195, ground matches the page */
+const far=(y,c)=>`<path d="M-900 ${y-20} Q-400 ${y-70} 0 ${y} C60 ${y-42} 118 ${y-28} 168 ${y-10} C230 ${y+10} 300 ${y-48} 390 ${y-26} Q700 ${y-60} 1300 ${y} V360 H-900 Z" fill="${c}"/>`,ground='<path d="M-900 300 Q-400 270 0 298 C70 268 140 288 200 292 C270 296 330 268 390 284 Q800 262 1300 300 V360 H-900 Z" fill="var(--bg)"/>',
+ sky=(a,b)=>`<defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-900" width="2200" height="360" fill="url(#sg)"/>`,
+ tree=(x,y,k,c)=>`<path d="M${x-18*k} ${y} L${x} ${y-60*k} L${x+18*k} ${y} Z M${x-23*k} ${y+20*k} L${x} ${y-34*k} L${x+23*k} ${y+20*k} Z" fill="${c}"/>`,
+ dots=(L,c)=>L.map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`).join(''),
+ mtn=(c,k)=>`<path d="M-900 260 L-640 190 L-480 236 L-300 176 L-120 240 L0 226 C40 206 70 186 96 178 C118 192 134 210 160 214 C190 196 214 168 246 158 C274 176 294 204 326 212 C350 208 372 200 390 194 L520 236 L700 176 L880 234 L1100 184 L1300 250 V360 H-900 Z" fill="${c}"/><path d="M96 178 C110 186 120 196 132 204 C119 200 111 210 100 202 C92 210 84 202 72 207 C82 195 88 184 96 178 Z M246 158 C262 168 274 184 286 196 C271 191 264 204 252 194 C241 204 231 193 215 198 C226 184 234 166 246 158 Z" fill="${k}"/>`,
+ hero=(x,y,cape)=>`<g transform="translate(${x} ${y})"><path d="M0 0 C-14 0 -24 -6 -20 -26 L-12 -68 C-10 -80 10 -80 12 -68 L22 -24 C26 -6 14 0 0 0 Z" fill="${cape}"/><path d="M0 0 C14 0 26 -6 22 -24 L12 -68 C10 -74 5 -77 0 -77 Z" fill="#000" opacity=".25"/><circle cy="-86" r="12" fill="#f0c9a8"/><path d="M-14 -84 C-16 -102 16 -102 14 -84 C8 -94 -8 -94 -14 -84 Z" fill="#5c0e10"/></g>`;
+const SC={
+ winter:()=>sky('#17344d','#6fa3c2')+dots([[362,96,1.6],[322,66,1.3],[300,138,1.4],[374,140,1.2],[-120,60,1.6],[520,50,1.6],[-300,40,1.4],[700,70,1.4]],'#dcebf5')+mtn('#7fadc8','#f4fafd')+far(256,'#a9cbde')+[[52,272,.8],[92,280,.55],[350,266,.85],[306,276,.5],[-90,270,.9],[-200,276,.7],[470,266,.9],[600,272,.7]].map(t=>tree(...t,'#1d4660')).join('')+ground+hero(205,290,'#8f1a1c')+'<path d="M231 290 V204" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/><circle cx="231" cy="199" r="7" fill="#ffd66b"/><g class="fall">'+dots([[158,196,4],[178,226,3],[252,200,4],[266,240,5],[150,250,5],[214,172,2.5],[186,186,2.5],[246,262,3]],'#fff')+'</g><g class="fall b">'+dots([[60,190,3],[110,226,2.5],[320,186,3],[20,236,3.5],[372,230,3],[290,210,2.5],[-60,200,3],[460,210,3]],'#fff')+'</g>',
+ forge:()=>sky('#2a1216','#7a2a1c')+'<path d="M-900 330 V210 H70 C70 130 320 130 320 210 H1300 V330 Z" fill="#3b1a1c"/><path d="M96 330 V222 C96 156 294 156 294 222 V330 Z" fill="#1c0b0e"/><g class="glow"><path d="M112 330 V236 C112 180 278 180 278 236 V330 Z" fill="#d9541e"/><path d="M136 330 C130 270 160 262 168 222 C186 246 190 232 200 206 C214 240 232 244 236 268 C250 290 252 312 250 330 Z" fill="#ffb02e"/><path d="M168 330 C166 294 188 288 196 254 C212 286 224 296 220 330 Z" fill="#ffe59a"/></g>'+ground+'<g transform="translate(300 292)"><path d="M-52 -52 H40 C38 -38 22 -32 12 -30 V-14 H24 V0 H-26 V-14 H-14 V-30 C-32 -32 -48 -38 -52 -52 Z" fill="#2b3640"/><path d="M-52 -52 H40 L38 -46 H-49 Z" fill="#7f94a3"/><path d="M-6 -56 L22 -92" stroke="#7a4a28" stroke-width="5" stroke-linecap="round"/><path d="M10 -104 L36 -88 L28 -76 L2 -92 Z" fill="#9fb2bf"/></g>'+hero(84,292,'#24506f')+'<g class="fall b">'+dots([[230,184,2],[250,204,2.5],[270,176,1.8],[164,186,2],[290,214,2]],'#ffd66b')+'</g>',
+ peaks:()=>sky('#1d3b5e','#f0a37a')+'<circle cx="306" cy="206" r="30" fill="#ffe2ae"/>'+mtn('#4a6283','#ffe9dc')+far(262,'#35506f')+[[40,276,.7],[74,284,.5],[340,274,.75],[-90,274,.9],[480,270,.9]].map(t=>tree(...t,'#1c3350')).join('')+ground+hero(186,290,'#1f6b4a')+'<path d="M218 290 V196" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/><path d="M220 198 C238 190 250 208 270 198 V226 C250 236 238 218 220 226 Z" fill="#8f1a1c"/>',
+ treasure:()=>sky('#10283b','#2f6d74')+'<path d="M-900 360 V170 L-500 214 L-200 180 L-20 232 L40 196 L90 250 L300 250 L352 190 L410 230 L620 180 L900 214 L1300 170 V360 Z" fill="#163a48"/>'+far(268,'#1f4d59')+ground+'<path d="M136 292 C146 262 172 258 195 256 C222 258 246 262 256 292 Z" fill="#e0a526"/>'+dots([[156,272,7],[176,262,7],[198,258,8],[220,264,7],[238,276,7],[186,276,8],[210,278,8],[126,290,6],[268,290,6]],'#ffd66b')+'<g><path d="M140 292 V262 H252 V292 Z" fill="#7a4a28"/><path d="M140 262 C140 216 252 216 252 262 L244 246 C236 228 156 228 148 246 Z" fill="#5a3218"/><path d="M140 272 H252 M168 262 V292 M224 262 V292" stroke="#c9973a" stroke-width="5"/><rect x="186" y="264" width="20" height="18" rx="3" fill="#ffd66b"/></g>'+hero(306,290,'#8f1a1c')};
+let scKey='';function drawScene(){const w=Math.max(320,$('hd').clientWidth||390),k=ui.scene||'treasure',s=$('scene');if(scKey===k+w)return;scKey=k+w;s.setAttribute('viewBox',`${195-w/2} -1 ${w} 341`);s.innerHTML=SC[k]()}
 function vHome(){
-  $('wpcard').innerHTML=wpCard();cards();
-  const s=stock();$('coins').innerHTML=coin(purse(),1);
-  $('trio').innerHTML=`<span>Items would sell for ${coin(s,1)}</span><span>Total ${coin(purse()+s,1)}</span>`+(D.gem?`<span>400 gems cost ${coin(D.gem.quantity,1)}</span>`:'');
+  home();cards();
+  const w=stock(),e=since();$('coins').innerHTML=coin(purse()+w,1);$('ntm').innerHTML=e.month;
+  $('trio').innerHTML=`${coin(purse(),1)} in your wallet, ${coin(w,1)} in items`;
   chart();
   $('goals').innerHTML=goals.map((g,i)=>{if(g.k==='leg')return '';
     if(g.k==='todo')return `<div class="row"><button class="tick ${g.done?'on':''}" style="min-height:26px;padding:0" data-tick="${i}" aria-label="${g.done?'Mark not done':'Mark done'}">${g.done?'✓':''}</button><span style="${g.done?'text-decoration:line-through;opacity:.6':''}">${esc(g.t)}</span><button class="mut" data-del="${i}" aria-label="Remove ${esc(g.t)}">Remove</button></div>`;
@@ -240,12 +332,11 @@ function vHome(){
   $('wallet').innerHTML=W.map(w=>`<div>${icon(w.c)}<span><b>${nf(w.value)}</b><small>${esc(w.c?.name||'Currency '+w.id)}</small></span></div>`).join('')}
 function chart(){
   const s=$('chart'),w=s.clientWidth||340,h=120,H=get(ns('hist'),[]);
-  if(H.length<2){s.innerHTML=`<text x="0" y="60" fill="#ffd9d6" font-size="15">Your net worth line starts here and grows as you play.</text>`;return}
-  const v=H.map(p=>p[1]+p[2]),a=Math.min(...v),b=Math.max(...v),t0=H[0][0],t1=H.at(-1)[0],X=t=>4+(t-t0)/(t1-t0||1)*(w-8),Y=n=>h-26-(n-a)/(b-a||1)*(h-52);
-  const pts=H.map((p,i)=>X(p[0]).toFixed(1)+' '+Y(v[i]).toFixed(1)),d=v.at(-1)-v[0],f=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
-  const g=Math.abs(d)/1e4,amt=(d<0?'−':'+')+(g>=1?nf(Math.round(g))+'g':Math.round(Math.abs(d)/100)+'s');
-  s.innerHTML=`<path d="M${pts.join('L')}L${X(t1)} ${h}L4 ${h}Z" fill="#6e1012"/><path d="M${pts.join('L')}" fill="none" stroke="#ffd66b" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(t1)}" cy="${Y(v.at(-1))}" r="4" fill="#fff"/><text x="4" y="${h-7}" fill="#ffd9d6" font-size="13">${f(t0)===f(t1)?'Earlier today':f(t0)}</text><text x="${w-4}" y="${h-7}" text-anchor="end" fill="#fff" font-size="14" font-weight="700">${amt} total</text>`}
-const ro=new ResizeObserver(()=>{if(tab==='home'&&last)chart()});ro.observe($('chart'));
+  s.classList.toggle('new',H.length<2);if(H.length<2){s.innerHTML=`<text x="16" y="22" fill="#cfe3f0" font-size="15">Your net worth line starts here and grows as you play.</text>`;return}
+  const v=H.map(p=>p[1]+p[2]),a=Math.min(...v),b=Math.max(...v),t0=H[0][0],t1=H.at(-1)[0],X=t=>16+(t-t0)/(t1-t0||1)*(w-32),Y=n=>h-26-(n-a)/(b-a||1)*(h-52);
+  const pts=H.map((p,i)=>X(p[0]).toFixed(1)+' '+Y(v[i]).toFixed(1)),f=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+  s.innerHTML=`<path d="M${pts.join('L')}L${X(t1)} ${h}L16 ${h}Z" fill="#0f2538"/><path d="M${pts.join('L')}" fill="none" stroke="#ffd66b" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(t1)}" cy="${Y(v.at(-1))}" r="4" fill="#fff"/><text x="16" y="${h-7}" fill="#cfe3f0" font-size="13">${f(t0)===f(t1)?'Earlier today':f(t0)}</text><text x="${w-16}" y="${h-7}" text-anchor="end" fill="#cfe3f0" font-size="13">Today</text>`}
+const ro=new ResizeObserver(()=>{if(tab==='home'){if(last)chart();drawScene()}});ro.observe($('chart'));ro.observe($('hd'));
 const pickRow=(id,n)=>{const m=marks[id],c=Math.min(n,canMark(id));return `<button class="row" ${m||c?`data-mk="${+id}" data-n="${c}" aria-pressed="${!!m}"`:`data-item="${+id}"`}>${icon(I[id])}<span>${esc(nm(id))}<small>${m?`Selling ${nf(m.n)} of ${nf(total[id])}`:c?`${nf(n)}${val(id)?' at '+coin(val(id)):', no sale value'}`:'Saved for your goals'}</small></span><span class="tick ${m?'on':''}" style="${m||c?'':'visibility:hidden'}">${m?'✓':''}</span></button>`};
 function vItems(){
   const L=['All','Material storage','Bank','Shared slots',...(D.chars||[]).map(c=>c.name)];if(!L.includes(ui.loc))ui.loc='All';
@@ -312,7 +403,8 @@ let vseq=0;async function findVend(){const q=$('vq').value.trim(),B=$('vres'),me
   try{const [,T]=await wapi('action=opensearch&limit=12&namespace=0&search='+encodeURIComponent(q));if(me!==vseq)return;B.innerHTML=T.map(t=>`<button class="row" data-look="${esc(t)}"><span hidden></span><span>${esc(t)}</span><span></span></button>`).join('')||none('Nothing on the wiki starts with that.')}catch{if(me===vseq)B.innerHTML=none(VERR)}}
 async function look(t){const B=$('vres'),me=++vseq;B.innerHTML=none('Checking who sells it…');try{const safe=t.replace(/[\[\]|]/g,''),[a,b]=await Promise.all([offers(`[[Sells item::${safe}]]`),offers(`[[Has vendor::${safe}]]`)]);if(me!==vseq)return;fillPurse();a.sort((x,y)=>rank(x)-rank(y));
     B.innerHTML=`<h2>${esc(t)}</h2>`+(a.length?none(`Sold by ${new Set(a.map(o=>o.ven)).size} vendors. Ones you can use now come first.`)+a.slice(0,30).map(o=>offerRow(o)).join(''):'')+(b.length?none(`${esc(t)} sells ${b.length} things.`)+b.slice(0,120).map(o=>offerRow(o,0,o.item)).join(''):'')+(a.length||b.length?credit:none(`No vendor sells this, and it isn't a vendor with a price list. <a href="${esc(wiki(t))}" target="_blank" rel="noopener">Open it on the wiki</a>`))}catch{if(me===vseq)B.innerHTML=none(VERR)}}
-function cards(){const cl=cleanup().free,T=plans().list,m=Object.keys(marks).length,n=Object.keys(needs()).length;$('cards').innerHTML=hitCard()+evCard()+(m?`<button class="row" data-act="tosell"><span hidden></span><span><b>Sell list</b><small>${nf(m)} ${m===1?'item':'items'} marked</small></span><span>${coin(Object.keys(marks).map(split).reduce((t,x)=>t+x.worth,0),1)}</span></button>`:'')+`<button class="row" data-tab="shop"><span hidden></span><span><b>Where to buy</b><small>${n?`Vendors for ${n} ${n===1?'item':'items'} you still need`:'Look up who sells any item'}</small></span><span></span></button>`+T.map(legRow).join('')+`<button class="row" data-act="toleg"><span hidden></span><span><b>Legendary planner</b><small>${T.length?`${T.length} tracked`:'See every material a legendary needs'}</small></span><span></span></button><button class="row" data-tab="clean"><span hidden></span><span><b>Clean up bags</b><small>${cl?`${nf(cl)} slots you could free`:'All tidy'}</small></span><span></span></button>`}
+function cards(){const cl=cleanup().free,T=plans().list,m=Object.keys(marks).length,n=Object.keys(needs()).length,tool=(a,t,d)=>`<button class="row" ${a}><span hidden></span><span><b>${t}</b><small>${d}</small></span><span></span></button>`;
+  $('cards').innerHTML=tool('data-tab="shop"','Where to buy',n?`Vendors for ${n} ${n===1?'item':'items'} you still need`:'Look up who sells any item')+tool('data-act="toleg"','Legendary planner',T.length?`${T.length} tracked`:'See every material a legendary needs')+tool('data-act="tosell"','Sell list',m?`${nf(m)} ${m===1?'item':'items'} marked`:'Mark what you want gone')+tool('data-tab="clean"','Clean up bags',cl?`${nf(cl)} slots you could free`:'All tidy')}
 /* price targets: targets[id]={d:'b' buy at or under | 's' sell at or over, p:copper, name} */
 let targets={},stars=[];const saveT=()=>put(ns('targets'),targets);
 const money=t=>{t=String(t).toLowerCase().replace(/,/g,'').trim();if(!/^(\d+(\.\d+)?\s*[gsc]\s*)+$/.test(t))return 0;let n=0;for(const m of t.matchAll(/(\d+(?:\.\d+)?)\s*([gsc])/g))n+=m[1]*{g:1e4,s:100,c:1}[m[2]];return Math.round(n)};
@@ -396,7 +488,7 @@ function vClean(){const c=cleanup(),jv=c.junk.reduce((t,x)=>t+(I[x.id].v||0)*x.c
   +(c.junk.length?`<h2>Sell junk</h2>${none(`Worth ${coin(jv)} in all. Any merchant has a Sell Junk button.`)}${byItem(c.junk).map(x=>itemRow(x.id,`In ${wh(x.w)}`,coin(I[x.id].v*x.n))).join('')}`:'')
   +`<h2>Room left</h2>${c.room.map(([n,f,a])=>`<div class="kv"><span>${esc(n)}</span><span class="${f<10?'dn':''}">${nf(f)} of ${nf(a)} free</span></div>`).join('')}`}
 /* backup */
-const BK=['goals','marks','targets','stars','hist','log','snap','wpcraft'];
+const BK=['focus','goals','marks','targets','stars','hist','log','snap','wpcraft'];
 const backup=()=>JSON.stringify({app:'gw2-tracker',v:1,made:new Date().toISOString(),account:D.account?.name||'',data:Object.fromEntries(BK.map(k=>[k,get(k)]).filter(x=>x[1]!==undefined))});
 function readBackup(t){const j=JSON.parse(t);if(j?.app!=='gw2-tracker'||typeof j.data!=='object'||!j.data)throw Error();const d=j.data,N=x=>Number.isFinite(+x)?+x:0,S=x=>String(x??'').slice(0,200),o={};
   if(Array.isArray(d.goals))o.goals=d.goals.slice(0,500).map(g=>g?.k==='todo'?{k:'todo',t:S(g.t),done:!!g.done}:g?.k==='item'?{k:'item',id:N(g.id),n:N(g.n),name:S(g.name)}:g?.k==='ach'?{k:'ach',id:N(g.id),name:S(g.name)}:g?.k==='leg'?{k:'leg',name:S(g.name),alt:N(g.alt)}:null).filter(Boolean);
@@ -404,7 +496,7 @@ function readBackup(t){const j=JSON.parse(t);if(j?.app!=='gw2-tracker'||typeof j
   if(d.marks)o.marks=M(d.marks,v=>({n:N(v.n),had:N(v.had)}));if(d.targets)o.targets=M(d.targets,v=>({d:v.d==='s'?'s':'b',p:N(v.p)}));if(Array.isArray(d.stars))o.stars=d.stars.map(S).slice(0,200);
   if(Array.isArray(d.hist))o.hist=d.hist.filter(Array.isArray).map(h=>[N(h[0]),N(h[1]),N(h[2])]).slice(-900);
   if(Array.isArray(d.log))o.log=d.log.slice(0,40).map(e=>({t:N(e?.t),n:N(e?.n),ch:(Array.isArray(e?.ch)?e.ch:[]).filter(Array.isArray).map(c=>[c[0]==='w'?'w':'i',N(c[1]),N(c[2])])}));
-  if(d.snap?.w&&d.snap?.i)o.snap={w:M(d.snap.w,N),i:M(d.snap.i,N)};if(typeof d.wpcraft==='boolean')o.wpcraft=d.wpcraft;return{o,made:S(j.made),account:S(j.account)}}
+  if(d.snap?.w&&d.snap?.i)o.snap={w:M(d.snap.w,N),i:M(d.snap.i,N)};if(typeof d.focus==='string')o.focus=S(d.focus);if(typeof d.wpcraft==='boolean')o.wpcraft=d.wpcraft;return{o,made:S(j.made),account:S(j.account)}}
 let pend=null;async function restorePick(f){const m=$('bmsg');try{if(f.size>5e6)throw Error();pend=readBackup(await f.text());const g=pend.o.goals?.length||0,k=Object.keys(pend.o.marks||{}).length;m.innerHTML=`Backup from ${esc(new Date(pend.made).toLocaleDateString('en-US',{dateStyle:'medium'}))}: ${g} goals, ${k} on the sell list. This replaces what's here now.${pend.account&&D.account?.name&&pend.account!==D.account.name?' <b class="dn">It came from a different account.</b>':''}<button class="pri more" data-act="dorestore">Restore this backup</button>`}catch{pend=null;m.textContent="That isn't a tracker backup file."}}
 /* make gold */
 const reserve=id=>goals.filter(g=>g.k==='item'&&g.id===+id).reduce((t,g)=>t+g.n,0)+(amap[COL]&&!amap[COL].done?wpAll()[id]||0:0)+(legRes()[id]||0);
@@ -517,6 +609,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
   else if(d.act==='backup'){const t=backup(),u=URL.createObjectURL(new Blob([t],{type:'application/json'})),a=document.createElement('a'),n=new Date();a.href=u;a.download=`gw2-tracker-backup-${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3e4);put('bkat',Date.now());$('bmsg').textContent='Saved to your Downloads folder. Your API key is not in it.'}
   else if(d.act==='restore')$('bfile').click();
   else if(d.act==='dorestore'&&pend){for(const k in pend.o)put(k,pend.o[k]);pend=null;goals=get('goals',[]);marks=get('marks',{});targets=get('targets',{});stars=get('stars',[]);legMemo=null;dlg.close();tab='home';draw();load()}
+  else if(d.quest){put(ns('focus'),d.quest);dlg.close();draw();scrollTo(0,0)}else if(d.act==='quests')shQuests();else if(d.act==='gadd')shAdd();else if(d.act==='golog')$('log').scrollIntoView({block:'center'});else if(d.act==='togoals')$('goals').scrollIntoView({block:'center'});
+  else if(d.gt){tab='gold';ui.g=d.gt;draw();scrollTo(0,0)}
+  else if(d.act==='today'){tab='today';ui.ev='boss';draw();scrollTo(0,0)}
   else if(d.wc){put('wpcraft',d.wc==='1');legMemo=null;vWp()}else if(d.tick){goals[d.tick].done=!goals[d.tick].done;saveGoals();draw()}else if(d.del){goals.splice(+d.del,1);saveGoals();draw()}
   else if(d.ungoal){const id=+d.ungoal.split(':')[1];goals=goals.filter(g=>!(g.k==='item'&&g.id===id));saveGoals();dlg.close();draw()}
   else if(d.pin){const id=+d.pin,i=goals.findIndex(g=>g.k==='ach'&&g.id===id);i<0?goals.push({k:'ach',id,name:A[id].name}):goals.splice(i,1);saveGoals();draw();dlg.close()}
@@ -534,7 +629,7 @@ function submit(box){const f=box.dataset.form;
 document.addEventListener('keydown',e=>{const f=e.key==='Enter'&&e.target.matches('input')&&e.target.closest('[data-form]');if(f){e.preventDefault();submit(f)}});
 document.addEventListener('change',e=>{if(e.target.id==='bfile'&&e.target.files[0])restorePick(e.target.files[0])});
 let deb;document.addEventListener('input',e=>{const i=e.target.id;clearTimeout(deb);deb=setTimeout(()=>{if(i==='q'||i==='sort'){ui.show=60;vItems()}else if(i==='aq'){ui.ashow=40;vAch()}else if(i==='gs'&&$('gs'))suggest();else if(i==='vq')findVend();else if(i==='lq'){ui.lq=e.target.value;legList()}},e.target.id==='vq'?400:140)});
-setInterval(()=>{when();if(!document.hidden){vEv();if(tab==='home'&&stars.length&&last&&!dlg.open)cards()}if(!demo&&!document.hidden&&!busy&&Date.now()-last>EVERY)load()},2e4);
+setInterval(()=>{when();if(!document.hidden){vEv();if(tab==='home'&&last&&!dlg.open)planView()}if(!demo&&!document.hidden&&!busy&&Date.now()-last>EVERY)load()},2e4);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)vEv();if(!document.hidden&&!demo&&Date.now()-last>6e4)load()});
 /* start */
 (async()=>{
