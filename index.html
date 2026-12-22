@@ -167,6 +167,8 @@ async function load(){
     const ks=Object.keys(SRC),res=await pool(ks.map(k=>async()=>{try{return await api(SRC[k],1)}catch(e){if(LABEL[k])fails.push(LABEL[k]);if(e.message==='offline')throw e;return null}}),8);
     if(my!==key||wasDemo!==demo){busy=false;return load()}
     const ok={};ks.forEach((k,i)=>{ok[k]=res[i]!=null;if(res[i]!=null)D[k]=res[i]});
+    /* the API sometimes lists an objective as needing 0, which would read as already finished */
+    [D.wvd,D.wvw,D.wvs].forEach(o=>o?.objectives?.forEach(x=>{if(!(x.progress_complete>0))x.progress_complete=1}));
     if(!D.cur?.length)D.cur=await api('currencies?ids=all').catch(()=>[]);
     tally();const own=Object.keys(total).map(Number);
     const orders=[...(D.sells||[]),...(D.buys||[])].map(o=>o.item_id),gi=goals.filter(g=>g.k==='item').map(g=>g.id);
