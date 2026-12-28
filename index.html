@@ -336,10 +336,10 @@ function home(){const Q=quests(),f=get(ns('focus')),q=Q.find(x=>x.k===f)||Q.find
 function shQuests(){const Q=quests();open(head('Switch quest')+(Q.map(q=>`<button class="row" data-quest="${esc(q.k)}"><span hidden></span><span><b>${esc(q.t)}</b><small>${esc(q.sub)}</small>${bar(q.a,q.b)}</span></button>`).join('')||none('No goals yet.'))+none('Track a legendary, pin an achievement or set an item goal and it shows up here.')+'<button class="sec more" data-act="toleg">Pick a legendary</button>')}
 /* what to do next: things with a clock first, then what pays off soonest */
 const undone=o=>(o?.objectives||[]).filter(x=>!x.claimed&&x.progress_current<x.progress_complete);
-function planItems(){const L=[],now=Date.now(),vault=[...undone(D.wvd).map(x=>[x,'daily']),...undone(D.wvw).map(x=>[x,'weekly'])],wb=vault.find(([x])=>/world boss/i.test(x.title));
+function planItems(){const L=[],now=Date.now(),vault=[...undone(D.wvd).map(x=>[x,'daily']),...undone(D.wvw).map(x=>[x,'weekly'])],wbs=e=>vault.find(([x])=>{const t=clean(x.title);return nrm(t).includes(nrm(e.name))||(/\bworld boss(es)?\b/i.test(t)&&!/^Defeat (the )?.+ World Boss or /i.test(t))});
   const seen=new Set(),up=e=>e.a>now-3e5&&!evDone(e)&&!seen.has(e.id)&&seen.add(e.id);
   let ev=events(3).filter(e=>stars.includes(e.id)).filter(up).slice(0,2);if(ev.length<2)ev=[...ev,...events(2).filter(e=>e.boss).filter(up).slice(0,2-ev.length)];
-  ev.sort((a,b)=>a.a-b.a).forEach(e=>L.push({t:e.a<=now?'Now':new Date(e.a).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/ [AP]M/,''),n:e.name,d:(e.a<=now?'Just started':`Starts in ${inT(e.a)}`)+(e.boss&&wb?`. Counts for your ${wb[1]} vault`:e.boss?'':`, ${e.map}`),go:'data-act="today"',wp:e.wp}));
+  ev.sort((a,b)=>a.a-b.a).forEach(e=>L.push({t:e.a<=now?'Now':new Date(e.a).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(/ [AP]M/,''),n:e.name,d:(e.a<=now?'Just started':`Starts in ${inT(e.a)}`)+(e.boss&&wbs(e)?`. Counts for your ${wbs(e)[1]} vault`:e.boss?'':`, ${e.map}`),go:'data-act="today"',wp:e.wp}));
   const push=(n,d,go)=>L.push({t:'Any',n,d,go});
   const cl=[D.wvd,D.wvw,D.wvs].flatMap(o=>o?.objectives||[]).filter(x=>!x.claimed&&x.progress_current>=x.progress_complete);if(cl.length)push(`Claim ${cl.length===1?'a vault reward':cl.length+' vault rewards'}`,`${nf(cl.reduce((t,x)=>t+x.acclaim,0))} Astral Acclaim waiting`,'data-tab="today"');
   const q=quests().find(x=>x.k==='wp'),rd=q?.parts.find(p=>p.ready);if(rd)push(`Forge the ${rd.n}`,'You have everything for it','data-tab="wp"');
